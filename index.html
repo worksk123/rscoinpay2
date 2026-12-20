@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RS Coin Pay - Complete Tasks, Earn Rewards</title>
+<meta name="description" content="Download the RS Coin Pay app. Complete simple tasks and earn rewards.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0a6cf2; --navy:#0b1f6e; --green:#3fb81c; --orange:#ff7a00; --gold:#ffc61a;
+  --ink:#14214d; --muted:#5a6788; --sky:#eef5ff; --line:#dbe6fa; --white:#fff;
+  --head:"Baloo 2","Trebuchet MS",sans-serif; --body:"Mukta","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.55;font-size:16px;padding-bottom:84px;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px}
+
+/* top + hero */
+.top{padding:18px 0 2px;text-align:center}
+.top img{width:min(360px,94vw);margin:0 auto}
+.hero{background:linear-gradient(180deg,var(--sky) 0%,#fff 100%);padding:18px 0 34px;border-radius:0 0 36px 36px}
+.hero h1{font-family:var(--head);font-weight:800;font-size:34px;line-height:1.12;color:var(--navy);text-align:center;letter-spacing:-.3px}
+.hero p.lead{text-align:center;color:var(--muted);margin:12px auto 20px;max-width:340px;font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font-family:var(--head);font-weight:700;font-size:21px;color:#fff;padding:15px 20px;border-radius:16px;background:linear-gradient(180deg,#5fd93a,#2fa312);box-shadow:0 6px 0 #1f7a0b,0 14px 22px rgba(47,163,18,.3);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1f7a0b,0 6px 10px rgba(47,163,18,.28)}
+.btn:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn svg{width:24px;height:24px;flex:none}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chips span{font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 12px}
+.chips span:before{content:"✓ ";color:var(--green);font-weight:700}
+
+/* task wallet preview */
+.wallet{margin-top:26px;background:#fff;border:2px solid var(--navy);border-radius:22px;box-shadow:6px 6px 0 var(--gold);overflow:hidden}
+.wallet-h{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:10px 16px;font-family:var(--head);font-weight:600;font-size:17px}
+.wallet-h b{color:var(--gold);font-weight:700}
+.task{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1.5px dashed var(--line)}
+.task:first-of-type{border-top:0}
+.tick{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--green)}
+.task.todo .tick{background:#fff;border:2.5px solid var(--orange);color:var(--orange)}
+.task strong{display:block;font-weight:600;line-height:1.2}
+.task small{color:var(--muted);font-size:14px}
+.bar{height:10px;background:var(--sky);margin:6px 16px 16px;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:66%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:9px}
+
+/* sections */
+section.s{padding:38px 0 6px}
+h2{font-family:var(--head);font-weight:800;font-size:27px;line-height:1.15;color:var(--navy);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+
+/* steps = real sequence */
+.steps{list-style:none;position:relative;padding-left:8px}
+.steps:before{content:"";position:absolute;left:25px;top:18px;bottom:30px;width:3px;background:repeating-linear-gradient(var(--blue) 0 6px,transparent 6px 12px)}
+.steps li{position:relative;display:flex;gap:16px;padding:10px 0}
+.steps .n{flex:none;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--head);font-weight:700;display:grid;place-items:center;border:3px solid #fff}
+.steps li:nth-child(2) .n{background:var(--green)}
+.steps li:nth-child(3) .n{background:var(--orange)}
+.steps li:nth-child(4) .n{background:var(--navy)}
+.steps h3{font-family:var(--head);font-size:19px;color:var(--navy);line-height:1.2}
+.steps p{color:var(--muted);font-size:15.5px}
+
+/* features: color-bar rows */
+.rows{display:grid;gap:12px}
+.row{display:flex;background:var(--sky);border-radius:14px;overflow:hidden}
+.row:before{content:"";flex:none;width:8px;background:var(--c)}
+.row div{padding:13px 16px}
+.row h3{font-family:var(--head);font-size:18px;color:var(--navy);line-height:1.2}
+.row p{font-size:15.5px;color:var(--muted)}
+
+/* faq */
+details{border-bottom:1.5px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:12px 28px 12px 0;position:relative;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;color:var(--orange);font-weight:700;line-height:1}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 14px;color:var(--muted);font-size:15.5px}
+
+/* final cta */
+.final{margin:38px 0 0;background:linear-gradient(180deg,#fff7de,#ffefb8);border-radius:28px 28px 0 0;padding:32px 0 28px;text-align:center}
+.final img{width:130px;margin:0 auto 10px}
+.final h2{margin-bottom:14px}
+.note{font-size:13px;color:var(--muted);text-align:center;padding:18px 20px 8px;max-width:480px;margin:0 auto}
+
+/* sticky bar */
+.bar-fix{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s}
+.bar-fix.on{transform:none}
+.bar-fix .btn{max-width:448px;margin:0 auto;font-size:19px;padding:12px 18px}
+
+/* confirm dialog */
+dialog{border:0;border-radius:24px;padding:0;width:calc(100% - 40px);max-width:380px;margin:auto;color:var(--ink);box-shadow:0 20px 60px rgba(11,31,110,.35)}
+dialog::backdrop{background:rgba(11,31,110,.55)}
+.dlg{padding:24px 22px 20px;text-align:center}
+.dlg img{width:110px;margin:0 auto 8px}
+.dlg h3{font-family:var(--head);font-size:23px;color:var(--navy);line-height:1.2;margin-bottom:6px}
+.dlg p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+.ghost{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--muted);font:600 16px var(--body);padding:8px;cursor:pointer}
+.tip{background:var(--sky);border-radius:12px;padding:9px 12px;font-size:14px;color:var(--navy);margin-bottom:16px;text-align:left}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:99px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:40;width:max-content;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><img src="logo.png" alt="RS Coin Pay logo" width="360" height="154"></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Complete simple tasks, earn rewards</h1>
+    <p class="lead">Complete small daily tasks in the RS Coin Pay app and track your rewards. Easy on mobile, free to download.</p>
+    <button class="btn js-dl" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      Download the App
+    </button>
+    <div class="chips"><span>Free</span><span>Android APK</span><span>Easy tasks</span></div>
+
+    <div class="wallet" aria-label="App task preview">
+      <div class="wallet-h"><span>Today's tasks</span><b>2 / 3 done</b></div>
+      <div class="task"><span class="tick">✓</span><div><strong>Daily check-in</strong><small>Open the app and check in</small></div></div>
+      <div class="task"><span class="tick">✓</span><div><strong>Video task</strong><small>Watch a short video</small></div></div>
+      <div class="task todo"><span class="tick">!</span><div><strong>Invite a friend</strong><small>Pending</small></div></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <h2>Getting started is easy</h2>
+    <p class="sub">Up and running in 4 steps.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Download the APK</h3><p>Tap the download button to get RS Coin Pay.</p></div></li>
+      <li><span class="n">2</span><div><h3>Install the app</h3><p>Open the downloaded file and tap Install.</p></div></li>
+      <li><span class="n">3</span><div><h3>Create your account</h3><p>Register or log in with your mobile number.</p></div></li>
+      <li><span class="n">4</span><div><h3>Complete tasks</h3><p>Finish your daily tasks and view your rewards.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <h2>What you get in the app</h2>
+    <p class="sub">Everything in one place, with a simple design.</p>
+    <div class="rows">
+      <div class="row" style="--c:var(--blue)"><div><h3>Daily tasks</h3><p>New small tasks every day that take just a few minutes.</p></div></div>
+      <div class="row" style="--c:var(--green)"><div><h3>Reward tracking</h3><p>See your completed tasks and rewards on one screen.</p></div></div>
+      <div class="row" style="--c:var(--orange)"><div><h3>Light and fast</h3><p>Takes little storage and runs smoothly even on regular Android phones.</p></div></div>
+      <div class="row" style="--c:var(--gold)"><div><h3>Refer and invite</h3><p>Invite your friends and complete tasks together.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is the download free?</summary><p>Yes, downloading RS Coin Pay is completely free.</p></details>
+    <details><summary>What if I see an "Unknown source" warning while installing?</summary><p>Go to your phone's Settings, allow "Install unknown apps" for your browser or file manager, then tap Install again.</p></details>
+    <details><summary>Which phones does it work on?</summary><p>This app is for Android phones.</p></details>
+    <details><summary>How much can I earn?</summary><p>Rewards depend on the tasks you complete. The app shows the details of each task.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="logo.png" alt="RS Coin Pay" width="130" height="55">
+    <h2>Start with RS Coin Pay today</h2>
+    <button class="btn js-dl" type="button" id="btnFinal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      Download Now
+    </button>
+  </div>
+</section>
+</main>
+
+<p class="note">Rewards depend on completing tasks. There is no guaranteed income. This is a third-party task app.<br>&copy; RS Coin Pay</p>
+
+<div class="bar-fix" id="stick"><button class="btn js-dl" type="button">Download the App</button></div>
+<div class="toast" id="toast" role="status">Download started</div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg">
+    <img src="logo.png" alt="" width="110" height="47">
+    <h3 id="dlgT">Do you want to download RS Coin Pay?</h3>
+    <p>The APK file will be saved to your phone right after you confirm.</p>
+    <div class="tip">If an "Unknown source" prompt appears during install, allow it in Settings.</div>
+    <button class="btn" type="button" id="yes">Yes, Download</button>
+    <button class="ghost" type="button" id="no">Not now</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var PIXEL_ID = '1946954476687441';
+  var APK_FILE = 'rscoin.apk';
+  var MIN_WAIT = 1000;            // 1 second se pehle click count nahi hoga
+  var loadedAt = Date.now();
+  var human = false, busy = false;
+
+  var ua = navigator.userAgent || '';
+  var isBot = !!navigator.webdriver ||
+    /bot|crawl|spider|headless|phantom|lighthouse|facebookexternalhit|facebot|slurp|puppeteer|selenium/i.test(ua);
+
+  /* real user signal: touch / mouse / scroll / key */
+  ['touchstart','pointerdown','mousemove','scroll','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ human = true; }, {passive:true, once:true});
+  });
+
+  /* Meta Pixel - bots ke liye load hi nahi hoga */
+  if(!isBot){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  function store(k, v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); }catch(e){} }
+
+  var dlg = document.getElementById('dlg');
+  var toast = document.getElementById('toast');
+
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    setTimeout(function(){ toast.classList.remove('on'); }, 3200);
+  }
+
+  /* 1) Download button click -> pehle confirm popup (direct download nahi) */
+  function onDownloadClick(e){
+    if(!e.isTrusted) return;                         // script se banaya hua click ignore
+    if(isBot) return;                                // bot ignore
+    if(Date.now() - loadedAt < MIN_WAIT) return;     // 1 sec ke andar click = count nahi
+    if(!human) return;                               // koi real touch/mouse activity nahi
+    if(busy) return;
+    if(typeof dlg.showModal === 'function'){ dlg.showModal(); }
+    else { if(confirm('Do you want to download RS Coin Pay?')) startDownload(); }
+  }
+  document.querySelectorAll('.js-dl').forEach(function(b){ b.addEventListener('click', onDownloadClick); });
+
+  /* 2) Confirm hone par Lead event + APK download */
+  function startDownload(){
+    if(busy) return; busy = true;
+    if(!isBot && window.fbq && !store('rs_lead_fired')){   // ek session mein sirf ek Lead
+      fbq('track', 'Lead');
+      store('rs_lead_fired', '1');
+    }
+    setTimeout(function(){
+      var a = document.createElement('a');
+      a.href = APK_FILE; a.setAttribute('download', APK_FILE);
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast('Download started');
+      setTimeout(function(){ busy = false; }, 2500);   // double-click guard
+    }, 450);                                            // pixel ko request bhejne ka time
+  }
+
+  document.getElementById('yes').addEventListener('click', function(e){
+    if(!e.isTrusted) return;
+    if(dlg.open) dlg.close();
+    startDownload();
+  });
+  document.getElementById('no').addEventListener('click', function(){ if(dlg.open) dlg.close(); });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+
+  /* sticky bottom button: hero button nikal jane par dikhe */
+  var stick = document.getElementById('stick');
+  var heroBtn = document.querySelector('.hero .js-dl');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ stick.classList.toggle('on', !en[0].isIntersecting && en[0].boundingClientRect.top < 0); }).observe(heroBtn);
+  } else { stick.classList.add('on'); }
+})();
+</script>
+</body>
+</html>
